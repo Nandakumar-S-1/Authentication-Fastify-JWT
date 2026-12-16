@@ -1,4 +1,4 @@
-import Fastify from 'fastify'
+ import Fastify from 'fastify'
 import mongoPlugin from './plugins/mongo.js'
 import jwtPlugin from './plugins/jwt.js'
 import AuthRoutes from './routes/auth.routes.js'
