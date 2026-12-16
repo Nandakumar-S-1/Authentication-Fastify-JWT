@@ -1,3 +1,8 @@
+const ACCESS_TOKEN_TTL = "15m";
+const ACCESS_COOKIE_MAX_AGE = 15 * 60;
+const REFRESH_TOKEN_TTL = "7d";
+const REFRESH_COOKIE_MAX_AGE = 7 * 24 * 60 * 60;
+
 export function AuthController(authService) {
   return {
     signup: async (request, reply) => {
@@ -16,7 +21,7 @@ export function AuthController(authService) {
           tokenUse: "access",
         },
         {
-          expiresIn: "15m",
+          expiresIn: ACCESS_TOKEN_TTL,
         },
       );
       const refreshToken = await reply.refreshJwtSign(
@@ -25,24 +30,23 @@ export function AuthController(authService) {
           tokenUse: "refresh",
         },
         {
-          expiresIn: "7d",
+        expiresIn: REFRESH_TOKEN_TTL,
         },
       );
       const cookieOptions = {
         httpOnly: true,
         sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
       };
       reply.setCookie("accessToken", accessToken, {
         ...cookieOptions,
         path: "/",
-        maxAge: 15 * 60,
-        // maxAge: 60,
+        maxAge: ACCESS_COOKIE_MAX_AGE,
       });
       reply.setCookie("refreshToken", refreshToken, {
         ...cookieOptions,
         path: "/api/auth",
-        maxAge: 7 * 24 * 60 * 60,
-        // maxAge: 2 * 60,
+        maxAge: REFRESH_COOKIE_MAX_AGE,
       });
       return reply.code(200).send({
         success: true,
@@ -78,25 +82,24 @@ export function AuthController(authService) {
             tokenUse: "access",
           },
           {
-            expiresIn: "15m",
+            expiresIn: ACCESS_TOKEN_TTL,
           },
         );
         const cookieOptions = {
           httpOnly: true,
           sameSite: "lax",
+          secure: process.env.NODE_ENV === "production",
         };
         reply.setCookie("accessToken", newAccessToken, {
           ...cookieOptions,
           path: "/",
-          // maxAge: 15 * 60,
-          maxAge: 60,
+          maxAge: ACCESS_COOKIE_MAX_AGE,
         });
         return reply.code(200).send({
             success:true,
             message:'Access Token Refreshed'
         })
-      } catch (error) {
-        console.error("Refresh error:", error);
+      } catch {
         return reply.code(401).send({
             success: false,
             message: 'Refresh token expired or invalid. Please login again.'
