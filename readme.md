@@ -66,13 +66,13 @@ The API listens at `http://localhost:3000` by default. `npm start` runs through 
 
 Base path: `/api/auth`
 
-| Method | Endpoint | Description | Auth required |
-| --- | --- | --- | --- |
-| POST | `/signup` | Create an account | No |
-| POST | `/login` | Verify credentials and set access/refresh cookies | No |
-| GET | `/userDetails` | Return the authenticated user's profile | Access cookie |
-| POST | `/refresh` | Verify refresh cookie and issue a new access cookie | Refresh cookie |
-| POST | `/logout` | Clear the access and refresh cookies | No (clears cookies if present) |
+| Method | Endpoint       | Description                                         | Auth required                  |
+| ------ | -------------- | --------------------------------------------------- | ------------------------------ |
+| POST   | `/signup`      | Create an account                                   | No                             |
+| POST   | `/login`       | Verify credentials and set access/refresh cookies   | No                             |
+| GET    | `/userDetails` | Return the authenticated user's profile             | Access cookie                  |
+| POST   | `/refresh`     | Verify refresh cookie and issue a new access cookie | Refresh cookie                 |
+| POST   | `/logout`      | Clear the access and refresh cookies                | No (clears cookies if present) |
 
 ### Token and cookie behavior
 
